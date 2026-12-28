@@ -1,0 +1,98 @@
+'use client';
+import { useState, type FormEvent } from 'react';
+import { useProfile } from '@/components/profile/ProfileProvider';
+import { SettingsSheet, SocialsSheet, TweakSheet } from '@/components/profile/ProfileSheets';
+import s from '@/components/profile/Profile.module.css';
+import LogsTab from '@/components/profile/LogsTab';
+import ShelvesTab from '@/components/profile/ShelvesTab';
+import Studio from '@/components/studio/Studio';
+import { useTheme } from '@/components/theme/ThemeProvider';
+import { catalog } from '@/lib/sample/postcards';
+import { currentUser } from '@/lib/sample/user';
+import banners from '@/styles/banners.module.css';
+import paper from '@/styles/textures.module.css';
+
+const top = [['Ultraviolence', 'Lana Del Rey', '★ 5.0'], ['ghetto cupid', 'jaydes', '▶ 1:18'], ['Blonde', 'Frank Ocean', '★ 5.0'], ['Vessel', 'Twenty One Pilots', '▶ 2:10'], ['Cry Baby', 'Melanie Martinez', '★ 4.8']];
+const tabs = ['scrapbook', 'logs', 'shelves'] as const;
+
+export default function Page() {
+  const p = useProfile();
+  const { texture } = useTheme();
+  const [sheet, setSheet] = useState<'tweak' | 'settings' | 'socials' | null>(null);
+  const [tab, setTab] = useState<(typeof tabs)[number]>('scrapbook');
+  const [spinning, setSpinning] = useState(false);
+  const [pin, setPin] = useState('');
+  const [emoji, setEmoji] = useState('🧶');
+  const close = () => setSheet(null);
+  const addPin = (e: FormEvent) => {
+    e.preventDefault();
+    const next = `${emoji} ${pin.trim()}`;
+    if (pin.trim() && !p.interests.includes(next)) p.setInterests([...p.interests, next]);
+    setPin('');
+  };
+  return (
+    <div className={`${paper[texture]} ${s.page}`}>
+      <div className={`${s.banner} ${banners[p.banner]}`} style={p.bannerImage ? { background: `url(${p.bannerImage}) center / cover` } : undefined}>
+        <div className={s.fade} />
+        <div className={s.tools}>
+          <button type="button" onClick={() => setSheet('tweak')}>tweak</button>
+          <button type="button" onClick={() => setSheet('settings')} aria-label="settings">⚙</button>
+        </div>
+      </div>
+      <div className={s.body}>
+        <div className={s.row}>
+          <img className={s.avatar} src={currentUser.avatar} alt="" />
+          <button type="button" className={`${s.spin} ${p.player === 'box' ? s.box : ''}`} aria-pressed={spinning} onClick={() => setSpinning(!spinning)}>
+            <span className={s.disc} style={{ animationPlayState: spinning ? 'running' : 'paused' }} aria-hidden />
+            <span><small>{p.player === 'box' ? 'music playing' : 'now spinning'}</small><br />a car, a torch, a death — tøp</span>
+          </button>
+        </div>
+        <div>
+          <h1>{currentUser.name}</h1>
+          <p className={s.muted}>@evelyna • she/her • ✦ supporter</p>
+        </div>
+        <p className={s[p.bioFont]}>{'here for the yearning & late night static. 🥀 /* ｡ archiving songs that feel like rain on train windows.'}</p>
+        <div className={s.chips}>
+          {Object.entries(p.socials).filter(([, v]) => v).map(([k, v]) => <span key={k}>{k}: {v}</span>)}
+          <button type="button" onClick={() => setSheet('socials')}>+ socials</button>
+        </div>
+        <p><strong>428</strong> logs • <strong>12</strong> mixtapes • <strong>86</strong> resonations</p>
+
+        <section className={s.card}>
+          <h2><small>beyond music</small><br />interest board</h2>
+          <div className={s.chips}>
+            {p.interests.map(i => <span key={i}>{i} <button type="button" aria-label={`remove ${i}`} onClick={() => p.setInterests(p.interests.filter(x => x !== i))}>✕</button></span>)}
+          </div>
+          <form onSubmit={addPin} className={s.row}>
+            <select aria-label="emoji" value={emoji} onChange={e => setEmoji(e.target.value)}>{['🧶', '🎬', '🎨', '🌙', '📖', '🍵', '📷'].map(x => <option key={x}>{x}</option>)}</select>
+            <input aria-label="interest" maxLength={28} value={pin} onChange={e => setPin(e.target.value)} placeholder="film photography" />
+            <button type="submit">pin</button>
+          </form>
+        </section>
+
+        <button type="button" onClick={() => setSheet('tweak')}>fluttershy Pro • $4/mo, unlocks →</button>
+
+        <section className={s.card}>
+          <div className={s.row}><h2>Top 5 Resonated</h2><button type="button" onClick={() => p.setTop5(p.top5 === 'square' ? 'vinyl' : 'square')}>{p.top5 === 'square' ? 'show vinyl' : 'show square'}</button></div>
+          <ol className={s.top}>
+            {top.map(([title, artist, badge], i) => (
+              <li key={title}>
+                <img className={p.top5 === 'vinyl' ? s.round : ''} src={catalog[i].cover} alt="" />
+                <p title={`${title}, ${artist}`}>{title}</p>
+                <small>{badge}</small>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <div className={s.tabs}>{tabs.map(t => <button type="button" key={t} aria-pressed={t === tab} onClick={() => setTab(t)}>{t}</button>)}</div>
+        {tab === 'scrapbook' && <Studio />}
+        {tab === 'logs' && <LogsTab />}
+        {tab === 'shelves' && <ShelvesTab />}
+      </div>
+      {sheet === 'tweak' && <TweakSheet onClose={close} />}
+      {sheet === 'settings' && <SettingsSheet onClose={close} />}
+      {sheet === 'socials' && <SocialsSheet onClose={close} />}
+    </div>
+  );
+}

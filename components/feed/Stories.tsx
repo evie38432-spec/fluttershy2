@@ -3,11 +3,15 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useToast } from '@/components/shell/Toast';
 import { sampleStories } from '@/lib/sample/stories';
+import { useRoom } from '@/components/room/RoomProvider';
+import ReactionPicker from '@/components/shell/ReactionPicker';
 import s from './Stories.module.css';
 
 function Viewer({ index, go, onClose, onReact }: { index: number; go: (i: number) => void; onClose: () => void; onReact: (emoji: string) => void }) {
   const story = sampleStories[index];
   const [held, setHeld] = useState(false);
+  const [typing, setTyping] = useState(false);
+  const [text, setText] = useState('');
   const start = useRef<{ x: number; at: number } | null>(null);
   const next = () => index < sampleStories.length - 1 ? go(index + 1) : onClose();
   const prev = () => go(Math.max(0, index - 1));
@@ -15,6 +19,7 @@ function Viewer({ index, go, onClose, onReact }: { index: number; go: (i: number
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (e.target instanceof HTMLInputElement) return;
       if (e.key === 'ArrowRight') next();
       if (e.key === 'ArrowLeft') prev();
     };
@@ -23,7 +28,7 @@ function Viewer({ index, go, onClose, onReact }: { index: number; go: (i: number
   });
 
   const down = (e: PointerEvent) => {
-    if ((e.target as HTMLElement).closest('button')) return;
+    if ((e.target as HTMLElement).closest('button, input, form')) return;
     start.current = { x: e.clientX, at: Date.now() };
     setHeld(true);
   };
@@ -46,7 +51,7 @@ function Viewer({ index, go, onClose, onReact }: { index: number; go: (i: number
           {sampleStories.map((st, i) => (
             <div key={st.id} className={s.track}>
               {i < index && <div className={s.done} />}
-              {i === index && <div key={index} className={s.fill} style={{ animationPlayState: held ? 'paused' : 'running' }} onAnimationEnd={next} />}
+              {i === index && <div key={index} className={s.fill} style={{ animationPlayState: held || typing || text ? 'paused' : 'running' }} onAnimationEnd={next} />}
             </div>
           ))}
         </div>
@@ -64,10 +69,12 @@ function Viewer({ index, go, onClose, onReact }: { index: number; go: (i: number
         </div>
         <figcaption>{story.caption}</figcaption>
       </figure>
-      <div className={s.reactions}>
-        {[['🥀', 'felt this'], ['💿', 'on repeat']].map(([emoji, label]) => (
-          <button type="button" key={label} className={s.ghost} onClick={() => onReact(emoji)}>{emoji} {label}</button>
-        ))}
+      <div className={s.replies}>
+        <ReactionPicker text={`${story.song} ${story.caption}`} onPick={onReact} />
+        <form onSubmit={e => { e.preventDefault(); if (text.trim()) onReact(text.trim()); }}>
+          <input aria-label="reply to story" value={text} maxLength={120} placeholder="Reply to story..." onChange={e => setText(e.target.value)} onFocus={() => setTyping(true)} onBlur={() => setTyping(false)} />
+          <button type="submit">send</button>
+        </form>
       </div>
     </div>,
     document.getElementById('app-shell')!,
@@ -77,6 +84,7 @@ function Viewer({ index, go, onClose, onReact }: { index: number; go: (i: number
 export default function Stories() {
   const [open, setOpen] = useState<number | null>(null);
   const toast = useToast();
+  const { reply } = useRoom();
   return (
     <section className={s.section}>
       <div className={s.label}><span>24h obsessions</span><em>tap to listen</em></div>
@@ -88,7 +96,7 @@ export default function Stories() {
           </button>
         ))}
       </div>
-      {open !== null && <Viewer index={open} go={setOpen} onClose={() => setOpen(null)} onReact={emoji => { toast(`sent ${emoji} reaction`); setOpen(null); }} />}
+      {open !== null && <Viewer key={open} index={open} go={setOpen} onClose={() => setOpen(null)} onReact={msg => { reply(`replied to ${sampleStories[open].user}’s story: ${msg}`); toast('reply sent to late night rotations'); setOpen(null); }} />}
     </section>
   );
 }

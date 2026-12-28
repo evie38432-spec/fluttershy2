@@ -1,9 +1,11 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { usePlayer } from '@/components/player/PlayerProvider';
 import { catalog } from '@/lib/sample/postcards';
 import type { Track } from '@/lib/sample/shelf';
 
 export default function TrackSearch({ onPick }: { onPick: (t: Track) => void }) {
+  const { play } = usePlayer();
   const [q, setQ] = useState('');
   const [hits, setHits] = useState<Track[]>([]);
   const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
@@ -40,7 +42,7 @@ export default function TrackSearch({ onPick }: { onPick: (t: Track) => void }) 
             <button type="button" style={{ display: 'flex', gap: 8, alignItems: 'center', textAlign: 'left' }} onClick={() => { onPick(t); setQ(''); }}>
               <img src={t.cover} alt="" width={32} height={32} style={{ borderRadius: 6 }} />{t.title} — {t.artist}
             </button>
-            {t.preview && <audio controls preload="none" src={t.preview} style={{ width: '100%', height: 28 }} />}
+            {t.preview && <button type="button" onClick={() => play(t)}>▶ preview</button>}
           </div>
         ))}
       </div>

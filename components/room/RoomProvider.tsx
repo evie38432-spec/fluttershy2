@@ -11,7 +11,9 @@ function useRoomState() {
   const post = (text: string, spinning?: (typeof sampleRooms)[number]['spinning']) =>
     setRooms(list => list.map(r => r.id !== joinedId ? r : { ...r, spinning: spinning ?? r.spinning, messages: [...r.messages, { user: 'lyna', time: 'just now', text }] }));
   const join = (id: string | null) => { setJoinedId(id); setPlaying(true); };
-  return { rooms, room, join, post, playing, setPlaying };
+  // Story replies go to the first room until private DMs exist.
+  const reply = (text: string) => setRooms(list => list.map((r, i) => i ? r : { ...r, messages: [...r.messages, { user: 'lyna', time: 'just now', text }] }));
+  return { reply, rooms, room, join, post, playing, setPlaying };
 }
 const Ctx = createContext<ReturnType<typeof useRoomState> | null>(null);
 export function RoomProvider({ children }: { children: ReactNode }) {

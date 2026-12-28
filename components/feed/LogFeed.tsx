@@ -8,6 +8,9 @@ import type { Track } from '@/lib/sample/shelf';
 import { useToast } from '@/components/shell/Toast';
 import { frames, moods, type Log } from '@/lib/sample/feed';
 import { InspectModal, Media, QuickLogModal } from './LogModals';
+import Eq from '@/components/player/Eq';
+import { usePlayer } from '@/components/player/PlayerProvider';
+import ReactionPicker from '@/components/shell/ReactionPicker';
 import s from './Feed.module.css';
 
 export default function LogFeed({ adding, setAdding }: { adding: boolean; setAdding: (v: boolean) => void }) {
@@ -15,6 +18,7 @@ export default function LogFeed({ adding, setAdding }: { adding: boolean; setAdd
   const [mood, setMood] = useState('All');
   const [inspect, setInspect] = useState<Log | null>(null);
   const toast = useToast();
+  const { track, playing, play } = usePlayer();
   const { shelves } = useShelves();
   const [picking, setPicking] = useState<Track | null>(null);
   // Reuse the catalog track when it matches, so both tabs agree on what is saved.
@@ -35,9 +39,10 @@ export default function LogFeed({ adding, setAdding }: { adding: boolean; setAdd
           <div className={s.row}><h2>{l.song} — {l.artist}</h2><small>{l.stamp}</small></div>
           {l.pin && <p><em>{l.pin}</em></p>}
           <p>{l.review}</p>
-          {l.preview && <audio controls preload="none" src={l.preview} style={{ width: '100%', height: 32 }} />}
+          <button type="button" onClick={() => play({ id: `log-${l.id}`, title: l.song, artist: l.artist, cover: l.type === 'image' ? l.media : catalog[0].cover, preview: l.preview })}>{track?.id === `log-${l.id}` && playing ? '❚❚ pause' : '▶ preview'}{track?.id === `log-${l.id}` && <span style={{ position: 'relative', display: 'inline-block', width: 28, height: 14, marginLeft: 6 }}><Eq playing={playing} /></span>}</button>
+          <ReactionPicker text={`${l.song} ${l.vibe} ${l.review} ${l.pin}`} value={l.reaction} onPick={reaction => update({ ...l, reaction, count: l.count + (l.reaction ? 0 : 1) })} />
           <div className={s.row}>
-            <button type="button" aria-pressed={l.resonated} onClick={() => update({ ...l, resonated: !l.resonated, count: l.count + (l.resonated ? -1 : 1) })}>🥀 {l.count}</button>
+            <span>{l.reaction ?? '♡'} {l.count}</span>
             <button type="button" aria-pressed={shelved(l)} onClick={() => setPicking(toTrack(l))}>{shelved(l) ? 'shelved ✓' : '+ shelf'}</button>
             <button type="button" onClick={() => setInspect(l)}>inspect</button>
           </div>

@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { useRoom } from '@/components/room/RoomProvider';
 import s from '@/components/room/Room.module.css';
 import TrackSearch from '@/components/shell/TrackSearch';
+import ReactionPicker from '@/components/shell/ReactionPicker';
 import Sheet from '@/components/shell/Sheet';
 import { useToast } from '@/components/shell/Toast';
 import { catalog } from '@/lib/sample/postcards';
@@ -62,7 +63,7 @@ export default function Page() {
         ))}
         <div key={room.messages.length} ref={el => el?.scrollIntoView({ block: 'nearest' })} />
       </div>
-      <div className={s.emojis}>{['🥀', '💿', '✨', '🌧️'].map(x => <button type="button" key={x} onClick={() => post(x)}>{x}</button>)}</div>
+      <ReactionPicker text={`${spinning.title} ${room.name} ${room.vibe}`} onPick={post} />
       <form onSubmit={send} className={s.row}>
         <input aria-label="message" value={text} onChange={e => setText(e.target.value)} placeholder="say something soft" />
         <button type="submit">send</button>

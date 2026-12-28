@@ -3,6 +3,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 import { samplePages } from '@/lib/sample/studio';
 import { sampleLogs } from '@/lib/sample/feed';
 import { currentUser } from '@/lib/sample/user';
+import { catalog } from '@/lib/sample/postcards';
 
 // Profile look and pins, kept across tabs. In memory until Supabase.
 function useProfileState() {
@@ -18,7 +19,8 @@ function useProfileState() {
   const [me, setMe] = useState({ name: 'Lyna', username: 'evelyna', bio: 'here for the yearning & late night static. 🥀 /* ｡ archiving songs that feel like rain on train windows.', avatar: currentUser.avatar });
   const [prefs, setPrefs] = useState<Record<string, boolean>>({});
   const [shelfSpin, setShelfSpin] = useState(true);
-  return { me, setMe, prefs, setPrefs, shelfSpin, setShelfSpin, logs, setLogs, pages, setPages, banner, setBanner, bannerImage, setBannerImage, bioFont, setBioFont, player, setPlayer, top5, setTop5, socials, setSocials, interests, setInterests };
+  const [topTracks, setTopTracks] = useState(catalog.slice(0, 5));
+  return { topTracks, setTopTracks, me, setMe, prefs, setPrefs, shelfSpin, setShelfSpin, logs, setLogs, pages, setPages, banner, setBanner, bannerImage, setBannerImage, bioFont, setBioFont, player, setPlayer, top5, setTop5, socials, setSocials, interests, setInterests };
 }
 const Ctx = createContext<ReturnType<typeof useProfileState> | null>(null);
 export function ProfileProvider({ children }: { children: ReactNode }) {

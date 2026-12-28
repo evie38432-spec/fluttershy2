@@ -32,3 +32,7 @@
 .bars { display: flex; gap: 4px; }
 .bars .track { flex: 1; }
 .done { height: 100%; background: #fff; }
+.replies { display: grid; justify-items: center; gap: 8px; }
+.replies button, .replies input { color: #fff; background: rgba(255,255,255,.12); }
+.replies form { display: flex; gap: 8px; width: 100%; }
+.replies form input { flex: 1; min-width: 0; padding: 8px 14px; font-size: 16px; border: 1px solid rgba(255,255,255,.3); border-radius: 99px; }

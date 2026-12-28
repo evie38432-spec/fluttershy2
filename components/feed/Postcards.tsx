@@ -4,12 +4,14 @@ import { useToast } from '@/components/shell/Toast';
 import { samplePostcards, type Track } from '@/lib/sample/postcards';
 import { currentUser } from '@/lib/sample/user';
 import SendPostcardModal from './SendPostcardModal';
+import { usePlayer } from '@/components/player/PlayerProvider';
 import s from './Postcards.module.css';
 
 export default function Postcards() {
   const [cards, setCards] = useState(samplePostcards);
   const [sendTo, setSendTo] = useState<string | null>(null);
   const toast = useToast();
+  const { play } = usePlayer();
 
   const send = (friend: string, track: Track, note: string) => {
     setCards(list => [{ id: `pc-${Date.now()}`, direction: 'outgoing', friend, avatar: currentUser.avatar, track, note, saved: false }, ...list]);
@@ -36,7 +38,7 @@ export default function Postcards() {
                 <p className={s.artist}>{c.track.artist}</p>
                 <p className={s.note}>“{c.note}”</p>
               </div>
-              <button type="button" aria-label={`preview ${c.track.title}`} onClick={() => c.track.preview ? new Audio(c.track.preview).play().catch(() => toast('preview unavailable')) : toast('no preview for this track')}>▶</button>
+              <button type="button" aria-label={`preview ${c.track.title}`} onClick={() => play(c.track)}>▶</button>
             </div>
             <div className={s.actions}>
               <button type="button" aria-pressed={c.saved} className={s.spotify} onClick={() => toggleSaved(c.id)}>{c.saved ? 'Saved to Spotify ✓' : '+ Spotify'}</button>

@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from 'react';
 import { useRoom } from '@/components/room/RoomProvider';
 import s from '@/components/room/Room.module.css';
+import TrackSearch from '@/components/shell/TrackSearch';
 import Sheet from '@/components/shell/Sheet';
 import { useToast } from '@/components/shell/Toast';
 import { catalog } from '@/lib/sample/postcards';
@@ -69,6 +70,10 @@ export default function Page() {
       {sharing && (
         <Sheet title="share a track" onClose={() => setSharing(false)}>
           <input className={s.field} aria-label="note" maxLength={90} value={note} onChange={e => setNote(e.target.value)} placeholder="add a note (optional)" />
+          <TrackSearch onPick={t => {
+            post(`put on “${t.title}”${note.trim() && ` — ${note.trim()}`}`, { ...t, album: t.album ?? '', pin: '▶ 00:00', addedBy: '@evelyna' });
+            setNote(''); setSharing(false); setPlaying(true);
+          }} />
           {catalog.map(t => (
             <button type="button" key={t.id} className={s.choice} onClick={() => {
               post(note.trim() ? `put on “${t.title}” — ${note.trim()}` : `put on “${t.title}” by ${t.artist} 💿`, { ...t, ...details[t.id], addedBy: '@evelyna' });

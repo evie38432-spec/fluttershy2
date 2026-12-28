@@ -12,7 +12,7 @@ function useProfileState() {
   const [player, setPlayer] = useState<'vinyl' | 'box'>('vinyl');
   const [top5, setTop5] = useState<'square' | 'vinyl'>('square');
   const [socials, setSocials] = useState<Record<string, string>>({ instagram: '', tiktok: '', soundcloud: '', 'youtube / x': '' });
-  const [interests, setInterests] = useState(['🧶 crocheting', '🎬 psychological thrillers', '🎨 portrait painting', '🌙 late night drives', '📖 slam poetry']);
+  const [interests, setInterests] = useState([['🧶', 'crocheting'], ['🎬', 'psychological thrillers'], ['🎨', 'portrait painting'], ['🌙', 'late night drives'], ['📖', 'slam poetry']].map(([emoji, label]) => ({ emoji, label, on: true })));
   const [pages, setPages] = useState(samplePages);
   const [logs, setLogs] = useState(sampleLogs); // shared by the feed and profile
   const [me, setMe] = useState({ name: 'Lyna', username: 'evelyna', bio: 'here for the yearning & late night static. 🥀 /* ｡ archiving songs that feel like rain on train windows.', avatar: currentUser.avatar });

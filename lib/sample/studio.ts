@@ -1,6 +1,6 @@
 import type { Texture } from '@/lib/theme/presets';
 const img = (id: string) => `https://images.unsplash.com/photo-${id}?w=300&auto=format&fit=crop&q=80`;
-export type Item = { id: string; kind: 'polaroid' | 'video' | 'sticker' | 'note'; x: number; y: number; scale: number; content: string; label: string; font?: string };
+export type Item = { id: string; kind: 'polaroid' | 'video' | 'sticker' | 'note'; x: number; y: number; scale: number; content: string; label: string; font?: string; rot?: number; zoom?: number; shape?: 'wide' | 'square' | 'tall' };
 export type ScrapPage = { id: string; bg: string; texture: Texture; items: Item[] };
 const it = (id: string, kind: Item['kind'], x: number, y: number, content: string, label: string): Item => ({ id, kind, x, y, scale: 1, content, label });
 export const samplePages: ScrapPage[] = [

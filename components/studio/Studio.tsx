@@ -16,9 +16,9 @@ function Piece({ item, selected, onSelect }: { item: Item; selected: boolean; on
   const { attributes, listeners, setNodeRef, transform } = useDraggable({ id: item.id });
   return (
     <button type="button" ref={setNodeRef} {...attributes} {...listeners} onClick={onSelect} aria-label={item.label} aria-pressed={selected} className={`${s.piece} ${s[item.kind]}`}
-      style={{ left: `min(${item.x}px, calc(100% - 40px))`, top: item.y, zIndex: selected ? 2 : 1, fontFamily: item.kind === 'note' ? fontFamily(item.font) : undefined, transform: `translate(${transform?.x ?? 0}px, ${transform?.y ?? 0}px) scale(${item.scale})` }}>
-      {item.kind === 'polaroid' && <><img src={item.content} alt="" draggable={false} /><span>{item.label}</span></>}
-      {item.kind === 'video' && <video src={item.content} muted autoPlay loop playsInline />}
+      style={{ left: `min(${item.x}px, calc(100% - 40px))`, top: item.y, zIndex: selected ? 2 : 1, fontFamily: item.kind === 'note' ? fontFamily(item.font) : undefined, transform: `translate(${transform?.x ?? 0}px, ${transform?.y ?? 0}px) rotate(${item.rot ?? 0}deg) scale(${item.scale})` }}>
+      {item.kind === 'polaroid' && <><span className={`${s.crop} ${s[item.shape ?? 'wide']}`}><img src={item.content} alt="" draggable={false} style={{ scale: String(item.zoom ?? 1) }} /></span><span>{item.label}</span></>}
+      {item.kind === 'video' && <span className={`${s.crop} ${s[item.shape ?? 'wide']}`}><video src={item.content} muted autoPlay loop playsInline style={{ scale: String(item.zoom ?? 1) }} /></span>}
       {(item.kind === 'sticker' || item.kind === 'note') && item.content}
     </button>
   );
@@ -55,9 +55,10 @@ export default function Studio() {
   };
   const resize = (by: number) => {
     if (!selected) return toast('tap a photo, video, note, or sticker first');
-    if (!isPro) return toast('✦ Pro unlocks resizing. open tweak to try it');
-    patchItem(selected, i => ({ scale: Math.max(0.7, Math.min(1.65, +(i.scale + by).toFixed(2))) }));
+    patchItem(selected, i => ({ scale: Math.max(0.5, Math.min(2.5, +(i.scale + by).toFixed(2))) }));
   };
+  const current = page.items.find(i => i.id === selected);
+  const media = current && (current.kind === 'polaroid' || current.kind === 'video') ? current : null;
   const upload = (e: ChangeEvent<HTMLInputElement>, use: (url: string, file: File) => void) => {
     const file = e.target.files?.[0];
     if (file) use(URL.createObjectURL(file), file);
@@ -68,7 +69,7 @@ export default function Studio() {
     if (note.trim()) add('note', note.trim(), 'text note', font);
     setNote('');
   };
-  const labels = interests.map(i => i.slice(i.indexOf(' ') + 1).toLowerCase());
+  const labels = interests.map(i => i.label.toLowerCase());
   const matched = picks.filter(m => labels.includes(m.keyword));
 
   return (
@@ -90,6 +91,14 @@ export default function Studio() {
           <button type="button" onClick={() => resize(0.12)} aria-label="bigger">+</button>
           <button type="button" disabled={!selected} onClick={() => { patch(p => ({ items: p.items.filter(i => i.id !== selected) })); setSelected(null); }}>remove</button>
         </div>
+        {current && <div className={s.wrap}>
+          <button type="button" onClick={() => patchItem(current.id, i => ({ rot: (i.rot ?? 0) - 15 }))}>↺ turn</button>
+          <button type="button" onClick={() => patchItem(current.id, i => ({ rot: (i.rot ?? 0) + 15 }))}>↻ turn</button>
+          {media && <>
+            <button type="button" onClick={() => patchItem(media.id, i => ({ shape: i.shape === 'square' ? 'tall' : i.shape === 'tall' ? 'wide' : 'square' }))}>frame: {media.shape ?? 'wide'}</button>
+            <label>crop zoom <input type="range" min={1} max={3} step={0.1} value={media.zoom ?? 1} onChange={e => patchItem(media.id, () => ({ zoom: +e.target.value }))} /></label>
+          </>}
+        </div>}
         <div className={s.wrap}>{[['💿', 'vinyl'], ['✦', 'star'], ['🎀', 'bow'], ['📼', 'cassette'], ['✨', 'sparkle'], ['♡', 'heart']].map(([e, l]) => <button type="button" key={l} aria-label={`add ${l} sticker`} onClick={() => add('sticker', e, l)}>{e}</button>)}</div>
         <form onSubmit={addNote} className={s.row}>
           <input aria-label="text note" maxLength={60} value={note} onChange={e => setNote(e.target.value)} placeholder="write a little note" />

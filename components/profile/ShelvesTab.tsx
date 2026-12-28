@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Sheet from '@/components/shell/Sheet';
 import { useShelves } from '@/components/shelves/ShelfProvider';
+import TrackSearch from '@/components/shell/TrackSearch';
 import s from './Profile.module.css';
 
 export default function ShelvesTab() {
@@ -26,6 +27,7 @@ export default function ShelvesTab() {
               <button type="button" aria-label={`remove ${t.title}`} onClick={() => toggleTrack(open.id, t)}>✕</button>
             </div>
           ))}
+          <div className={s.field}><TrackSearch onPick={t => { if (!open.trackIds.includes(t.id)) toggleTrack(open.id, t); }} /></div>
           <select className={s.add} aria-label="add a track" value="" onChange={e => toggleTrack(open.id, library.find(t => t.id === e.target.value)!)}>
             <option value="" disabled>+ add a track</option>
             {library.filter(t => !open.trackIds.includes(t.id)).map(t => <option key={t.id} value={t.id}>{t.title} — {t.artist}</option>)}

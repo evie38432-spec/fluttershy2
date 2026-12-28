@@ -7,3 +7,6 @@
 * { box-sizing: border-box; margin: 0; }
 body { min-height: 100dvh; display: flex; align-items: center; justify-content: center; background: var(--bg-app); color: var(--text-ink); font-family: var(--font-inter), sans-serif; -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 99px; padding: 6px 12px; cursor: pointer; }
+button { transition: transform .25s cubic-bezier(.34, 1.8, .64, 1); }
+button:active:not(:disabled):not([aria-roledescription]) { scale: .92; }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } button:active { scale: 1; } }

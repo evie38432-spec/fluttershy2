@@ -36,7 +36,7 @@ export default function Postcards() {
                 <p className={s.artist}>{c.track.artist}</p>
                 <p className={s.note}>“{c.note}”</p>
               </div>
-              <button type="button" aria-label={`preview ${c.track.title}`} onClick={() => toast(`▶ 30s preview: ${c.track.title}`)}>▶</button>
+              <button type="button" aria-label={`preview ${c.track.title}`} onClick={() => c.track.preview ? new Audio(c.track.preview).play().catch(() => toast('preview unavailable')) : toast('no preview for this track')}>▶</button>
             </div>
             <div className={s.actions}>
               <button type="button" aria-pressed={c.saved} className={s.spotify} onClick={() => toggleSaved(c.id)}>{c.saved ? 'Saved to Spotify ✓' : '+ Spotify'}</button>

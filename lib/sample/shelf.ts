@@ -1,5 +1,5 @@
 const img = (id: string) => `https://images.unsplash.com/photo-${id}?w=200&auto=format&fit=crop&q=80`;
-export type Track = { id: string; title: string; artist: string; cover: string };
+export type Track = { id: string; title: string; artist: string; cover: string; album?: string; preview?: string };
 export type Shelf = { id: string; curator: string; title: string; tracks: Track[] };
 export const sampleShelf: Shelf = {
   id: 'vs-1',

@@ -35,6 +35,7 @@ export default function LogFeed({ adding, setAdding }: { adding: boolean; setAdd
           <div className={s.row}><h2>{l.song} — {l.artist}</h2><small>{l.stamp}</small></div>
           {l.pin && <p><em>{l.pin}</em></p>}
           <p>{l.review}</p>
+          {l.preview && <audio controls preload="none" src={l.preview} style={{ width: '100%', height: 32 }} />}
           <div className={s.row}>
             <button type="button" aria-pressed={l.resonated} onClick={() => update({ ...l, resonated: !l.resonated, count: l.count + (l.resonated ? -1 : 1) })}>🥀 {l.count}</button>
             <button type="button" aria-pressed={shelved(l)} onClick={() => setPicking(toTrack(l))}>{shelved(l) ? 'shelved ✓' : '+ shelf'}</button>

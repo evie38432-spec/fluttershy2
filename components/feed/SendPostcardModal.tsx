@@ -2,13 +2,14 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { catalog, friends, type Track } from '@/lib/sample/postcards';
+import TrackSearch from '@/components/shell/TrackSearch';
 import s from './Postcards.module.css';
 
 type Props = { initialFriend: string; onClose: () => void; onSend: (friend: string, track: Track, note: string) => void };
 
 export default function SendPostcardModal({ initialFriend, onClose, onSend }: Props) {
   const [friend, setFriend] = useState(initialFriend);
-  const [trackId, setTrackId] = useState(catalog[0].id);
+  const [track, setTrack] = useState<Track>(catalog[0]);
   const [note, setNote] = useState('');
 
   useEffect(() => {
@@ -19,8 +20,7 @@ export default function SendPostcardModal({ initialFriend, onClose, onSend }: Pr
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const track = catalog.find(t => t.id === trackId);
-    if (track && note.trim()) onSend(friend, track, note.trim());
+    if (note.trim()) onSend(friend, track, note.trim());
   };
 
   // Portal keeps the sheet inside the phone frame and above the nav.
@@ -36,11 +36,8 @@ export default function SendPostcardModal({ initialFriend, onClose, onSend }: Pr
             <legend>who are you thinking of?</legend>
             {friends.map(f => <button type="button" key={f} aria-pressed={f === friend} onClick={() => setFriend(f)}>{f}</button>)}
           </fieldset>
-          <label>pick a track
-            <select value={trackId} onChange={e => setTrackId(e.target.value)}>
-              {catalog.map(t => <option key={t.id} value={t.id}>{t.title} — {t.artist}</option>)}
-            </select>
-          </label>
+          <p>sending: {track.title} — {track.artist}</p>
+          <TrackSearch onPick={setTrack} />
           <label>1-line postcard note
             <input autoFocus required maxLength={90} value={note} onChange={e => setNote(e.target.value)} placeholder="heard this chorus and thought of you" />
           </label>

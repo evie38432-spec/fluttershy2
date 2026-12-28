@@ -40,3 +40,10 @@
 .add { padding: 8px 12px; font: 16px var(--font-inter), sans-serif; color: var(--text-ink); background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 12px; }
 .menu { display: flex; justify-content: space-between; text-align: left; }
 .menu:disabled { opacity: .5; }
+.stamp { display: inline-block; padding: 3px 10px; border: 2px dashed var(--accent-ink); border-radius: 8px; color: var(--accent-ink); font: 11px var(--font-mono), monospace; transform: rotate(-4deg); }
+.receipt { display: grid; gap: 10px; margin: 0 14px; padding: 22px 18px; background: #fbf9f4; color: #1c1917; text-align: center; font: 12px var(--font-mono), monospace; box-shadow: var(--shadow-polaroid); overflow-wrap: anywhere; }
+.receipt hr { border: 0; border-top: 1px dashed #78716c; }
+.receipt .stamp { justify-self: center; color: #9d4e5b; border-color: #9d4e5b; }
+.receipt button { color: #1c1917; background: #fff; }
+.barcode { height: 40px; background: repeating-linear-gradient(90deg, #1c1917 0 2px, transparent 2px 4px, #1c1917 4px 5px, transparent 5px 9px, #1c1917 9px 12px, transparent 12px 14px); }
+.page input.emoji { flex: 0 0 56px; text-align: center; }

@@ -27,8 +27,8 @@ export default function Page() {
   const close = () => setSheet(null);
   const addPin = (e: FormEvent) => {
     e.preventDefault();
-    const next = `${emoji} ${pin.trim()}`;
-    if (pin.trim() && !p.interests.includes(next)) p.setInterests([...p.interests, next]);
+    const label = pin.trim();
+    if (label && !p.interests.some(i => i.label === label)) p.setInterests([...p.interests, { emoji, label, on: !!emoji.trim() }]);
     setPin('');
   };
   return (
@@ -62,10 +62,15 @@ export default function Page() {
         <section className={s.card}>
           <h2><small>beyond music</small><br />interest board</h2>
           <div className={s.chips}>
-            {p.interests.map(i => <span key={i}>{i} <button type="button" aria-label={`remove ${i}`} onClick={() => p.setInterests(p.interests.filter(x => x !== i))}>✕</button></span>)}
+            {p.interests.map(i => (
+              <span key={i.label}>
+                <button type="button" aria-pressed={i.on} title="show or hide emoji" onClick={() => p.setInterests(p.interests.map(x => x === i ? { ...x, on: !x.on, emoji: x.emoji || emoji || '✦' } : x))}>{i.on && `${i.emoji} `}{i.label}</button>
+                <button type="button" aria-label={`remove ${i.label}`} onClick={() => p.setInterests(p.interests.filter(x => x !== i))}>✕</button>
+              </span>
+            ))}
           </div>
           <form onSubmit={addPin} className={s.row}>
-            <select aria-label="emoji" value={emoji} onChange={e => setEmoji(e.target.value)}>{['🧶', '🎬', '🎨', '🌙', '📖', '🍵', '📷'].map(x => <option key={x}>{x}</option>)}</select>
+            <input className={s.emoji} aria-label="emoji (leave empty for none)" maxLength={8} value={emoji} onChange={e => setEmoji(e.target.value)} placeholder="☺" />
             <input aria-label="interest" maxLength={28} value={pin} onChange={e => setPin(e.target.value)} placeholder="film photography" />
             <button type="submit">pin</button>
           </form>

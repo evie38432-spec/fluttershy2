@@ -1,7 +1,7 @@
 const img = (id: string, w = 600) => `https://images.unsplash.com/photo-${id}?w=${w}&auto=format&fit=crop&q=80`;
 export const moods = ['All', 'Late Night', 'Underground', 'Dreamy'];
 export const frames = { default: 'var(--bg-card)', rose: 'rgba(219,148,162,.2)', sage: 'rgba(134,174,143,.22)', gold: 'rgba(214,170,90,.2)' };
-export type Log = { id: number; user: string; avatar: string; time: string; vibe: string; song: string; artist: string; media: string; type: 'image' | 'video'; stamp: string; pin: string; review: string; frame: keyof typeof frames; count: number; resonated: boolean; saved: boolean };
+export type Log = { id: number; user: string; avatar: string; time: string; vibe: string; song: string; artist: string; media: string; type: 'image' | 'video'; stamp: string; pin: string; review: string; frame: keyof typeof frames; count: number; resonated: boolean; saved: boolean; preview?: string };
 export const sampleLogs: Log[] = [
   { id: 101, user: 'maya', avatar: img('1517841905240-472988babdf9', 150), time: '18m ago', vibe: 'Underground', song: 'rose', artist: 'jaydes', media: img('1514525253161-7a46d19cd819'), type: 'image', stamp: '▶ 01:18', pin: '“soft static through cheap wired earphones”', review: 'airy bedroom guitar loop that feels like late october fog on the train window.', frame: 'rose', count: 19, resonated: false, saved: false },
   { id: 102, user: 'jules', avatar: img('1539571696357-5a69c17a67c6', 150), time: '1h ago', vibe: 'Dreamy', song: 'White Ferrari', artist: 'Frank Ocean', media: img('1507525428034-b723cf961d3e'), type: 'image', stamp: '▶ 02:51', pin: '“stick by me, close by me”', review: 'when the instrumental strips back at 2:51, the whole room goes quiet.', frame: 'default', count: 34, resonated: true, saved: true },

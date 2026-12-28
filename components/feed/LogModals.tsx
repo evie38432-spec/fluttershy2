@@ -1,10 +1,11 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import MediaLink from '@/components/shell/MediaLink';
+import TrackSearch from '@/components/shell/TrackSearch';
 import Sheet from '@/components/shell/Sheet';
 import { useToast } from '@/components/shell/Toast';
 import { frames, moods, type Log } from '@/lib/sample/feed';
-import { catalog } from '@/lib/sample/postcards';
+import type { Track } from '@/lib/sample/shelf';
 import { currentUser } from '@/lib/sample/user';
 import s from './Feed.module.css';
 
@@ -27,26 +28,25 @@ export function InspectModal({ log, onClose, onSave }: { log: Log; onClose: () =
 }
 
 export function QuickLogModal({ onClose, onPublish }: { onClose: () => void; onPublish: (log: Log) => void }) {
-  const [track, setTrack] = useState('');
   const [media, setMedia] = useState<{ media: string; type: Log['type'] } | null>(null);
   const [url, setUrl] = useState('');
+  const [picked, setPicked] = useState<Track | null>(null);
   const toast = useToast();
   const [stamp, setStamp] = useState('');
   const [vibe, setVibe] = useState(moods[1]);
   const [review, setReview] = useState('');
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!track.trim()) return;
+    if (!picked) return toast('pick a song first');
     if (url.trim()) return toast('tap “use link” first, or clear the link');
-    const [song, artist = 'independent'] = track.split('—').map(p => p.trim());
-    const fallback = catalog.find(t => t.title === song)?.cover ?? catalog[0].cover;
-    onPublish({ id: Date.now(), user: currentUser.name, avatar: currentUser.avatar, time: 'just now', vibe, song, artist, ...(media ?? { media: fallback, type: 'image' as const }), stamp: stamp.trim() || '▶ 01:42', pin: '', review: review.trim(), frame: 'default', count: 1, resonated: true, saved: true });
+    const { title: song, artist, cover: fallback, preview } = picked;
+    onPublish({ preview, id: Date.now(), user: currentUser.name, avatar: currentUser.avatar, time: 'just now', vibe, song, artist, ...(media ?? { media: fallback, type: 'image' as const }), stamp: stamp.trim() || '▶ 01:42', pin: '', review: review.trim(), frame: 'default', count: 1, resonated: true, saved: true });
   };
   return (
     <Sheet title="log a song" onClose={onClose}>
       <form onSubmit={submit} className={s.form}>
-        <input aria-label="track" required list="tracks" value={track} onChange={e => setTrack(e.target.value)} placeholder="song — artist" />
-        <datalist id="tracks">{catalog.map(t => <option key={t.id} value={`${t.title} — ${t.artist}`} />)}</datalist>
+        {picked && <p><strong>{picked.title}</strong> — {picked.artist}</p>}
+        <TrackSearch onPick={setPicked} />
         <label>photo or video
           <input type="file" accept="image/*,video/*" onChange={e => {
             const f = e.target.files?.[0];

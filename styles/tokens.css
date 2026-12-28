@@ -1,0 +1,9 @@
+:root {
+  --bg-app: #EFECE6; --bg-paper: #FAF8F6; --bg-paper-dark: #F2EFEA; --bg-card: #FFFFFF;
+  --border-hairline: #E6E1DA; --text-ink: #1C1917; --text-muted: #78716C;
+  --accent-soft: #F6E6E8; --accent-ink: #9D4E5B; --banner-rgb: 250, 248, 246;
+  --shadow-polaroid: 0 8px 24px -6px rgba(28,25,23,.09), 0 2px 6px rgba(28,25,23,.04);
+}
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100dvh; display: flex; align-items: center; justify-content: center; background: var(--bg-app); color: var(--text-ink); font-family: var(--font-inter), sans-serif; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 99px; padding: 6px 12px; cursor: pointer; }

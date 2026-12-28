@@ -1,0 +1,5 @@
+/* Placeholders: the prototype never defined these. */
+.floral, .grid, .sunset { height: 160px; background-color: var(--accent-soft); }
+.floral { background-image: radial-gradient(circle, rgba(219,148,162,.6) 5px, transparent 6px), radial-gradient(circle, rgba(134,174,143,.5) 4px, transparent 5px); background-size: 44px 44px; background-position: 0 0, 22px 22px; }
+.grid { background-image: linear-gradient(var(--border-hairline) 1px, transparent 1px), linear-gradient(90deg, var(--border-hairline) 1px, transparent 1px); background-size: 22px 22px; }
+.sunset { background-image: linear-gradient(160deg, #F6C7A8, #D98C9F 55%, #6F5A86); }

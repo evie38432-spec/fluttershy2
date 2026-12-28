@@ -1,0 +1,5 @@
+.plain, .grid, .dots, .lined, .floral { background-color: var(--bg-paper); }
+.grid { background-image: linear-gradient(to right, rgba(120,113,108,.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(120,113,108,.14) 1px, transparent 1px); background-size: 20px 20px; }
+.dots { background-image: radial-gradient(rgba(120,113,108,.22) 1.25px, transparent 1.25px); background-size: 16px 16px; }
+.lined { background-image: repeating-linear-gradient(to bottom, transparent 0 23px, rgba(157,78,91,.16) 24px); }
+.floral { background-image: radial-gradient(rgba(219,148,162,.28) 1.4px, transparent 1.4px), radial-gradient(rgba(134,174,143,.22) 1.4px, transparent 1.4px); background-size: 28px 28px; background-position: 0 0, 14px 14px; }

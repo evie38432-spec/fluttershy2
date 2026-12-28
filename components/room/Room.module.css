@@ -1,0 +1,22 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; padding: calc(20px + env(safe-area-inset-top)) 16px 16px; font-size: 12px; }
+.page h1 { font-size: 20px; }
+.page h2 { font: 500 15px var(--font-serif), serif; }
+.active { display: flex; flex-direction: column; height: 100%; }
+.muted { color: var(--text-muted); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px; border: 1px solid var(--border-hairline); border-radius: 24px; background: var(--bg-card); box-shadow: var(--shadow-polaroid); }
+.now, .player, .message { display: flex; align-items: center; gap: 10px; }
+.now img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+.page .primary { background: var(--text-ink); color: var(--bg-paper); }
+.disc { flex-shrink: 0; width: 88px; height: 88px; padding: 24px; border-radius: 50%; background: repeating-radial-gradient(circle, #1c1917 0 3px, #44403c 4px); animation: spin 4.5s linear infinite; }
+.disc img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .disc { animation: none; } }
+.info { min-width: 0; }
+.chat { flex: 1; min-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; overflow-wrap: anywhere; }
+.message img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.emojis { display: flex; gap: 6px; }
+.page input, .field { width: 100%; min-width: 0; padding: 8px 12px; font: 16px var(--font-inter), sans-serif; color: var(--text-ink); background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 12px; }
+.choice { display: flex; align-items: center; gap: 10px; text-align: left; }
+.choice img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+.choice span { flex: 1; }

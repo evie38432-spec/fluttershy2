@@ -1,0 +1,25 @@
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px 0; font-size: 11px; }
+.new { justify-self: end; }
+.card { padding: 14px; border: 1px solid var(--border-hairline); border-radius: 24px; background: var(--bg-card); box-shadow: var(--shadow-polaroid); }
+.from { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--accent-ink); font-weight: 500; }
+.avatar { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.song { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--border-hairline); border-radius: 16px; background: var(--bg-paper-dark); }
+.cover { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+.info { flex: 1; min-width: 0; }
+.info p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.title { font: 500 14px var(--font-serif), serif; }
+.artist { color: var(--text-muted); }
+.note { font: italic 11px var(--font-serif), serif; }
+.actions { display: flex; justify-content: space-between; margin-top: 10px; }
+.card .spotify[aria-pressed='true'] { background: #E7EFE8; color: #3D6B48; }
+.card .reply { background: var(--accent-soft); color: var(--accent-ink); }
+.backdrop { position: absolute; inset: 0; z-index: 40; display: flex; align-items: flex-end; background: rgba(0,0,0,.45); }
+.sheet { width: 100%; max-height: 88%; overflow-y: auto; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: var(--bg-paper); }
+.head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.heading { font: 400 20px var(--font-serif), serif; }
+.form { display: grid; gap: 12px; font-size: 11px; color: var(--text-muted); }
+.form label { display: grid; gap: 6px; }
+.form select, .form input { width: 100%; padding: 8px 12px; font: 16px var(--font-inter), sans-serif; color: var(--text-ink); background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 12px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; }
+.pills legend { margin-bottom: 6px; }
+.pills button[aria-pressed='true'], .form .send { background: var(--text-ink); color: var(--bg-paper); }

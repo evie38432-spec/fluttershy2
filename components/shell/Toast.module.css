@@ -1,0 +1,2 @@
+.wrap { position: absolute; top: calc(16px + env(safe-area-inset-top)); inset-inline: 16px; z-index: 50; text-align: center; pointer-events: none; }
+.pill { display: inline-block; background: var(--text-ink); color: var(--bg-paper); font-size: 12px; font-weight: 500; padding: 8px 16px; border-radius: 99px; }

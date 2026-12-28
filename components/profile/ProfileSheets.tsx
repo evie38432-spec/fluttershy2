@@ -4,6 +4,7 @@ import { useToast } from '@/components/shell/Toast';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { textures, themePresets } from '@/lib/theme/presets';
 import { useProfile } from './ProfileProvider';
+import { fontFamily, fontOptions } from '@/lib/fontOptions';
 import s from './Profile.module.css';
 
 function Choices<T extends string>({ label, options, value, onPick }: { label: string; options: readonly T[]; value: T | null; onPick: (v: T) => void }) {
@@ -15,7 +16,7 @@ function Choices<T extends string>({ label, options, value, onPick }: { label: s
   );
 }
 
-function ThemePicker() {
+export function ThemePicker() {
   const { hex, isPro, setTheme, togglePro } = useTheme();
   const toast = useToast();
   const pick = (next: string) => { if (!setTheme(next)) toast('✦ Supporter Pass unlocks that color'); };
@@ -42,19 +43,10 @@ export function TweakSheet({ onClose }: { onClose: () => void }) {
         <input type="file" accept="image/*" disabled={!isPro} onChange={e => { const f = e.target.files?.[0]; if (f) p.setBannerImage(URL.createObjectURL(f)); }} />
       </label>
       <Choices label="paper texture ✦" options={textures} value={texture} onPick={t => { if (!setTexture(t)) toast('✦ Supporter Pass unlocks textures'); }} />
-      <Choices label="bio font" options={['serif', 'pixel', 'mono']} value={p.bioFont} onPick={p.setBioFont} />
+      <label className={s.field}>bio font
+        <select value={p.bioFont} style={{ fontFamily: fontFamily(p.bioFont), fontSize: 18 }} onChange={e => p.setBioFont(e.target.value)}>{Object.keys(fontOptions).map(f => <option key={f}>{f}</option>)}</select>
+      </label>
       <Choices label="now spinning display" options={['vinyl', 'box']} value={p.player} onPick={p.setPlayer} />
-    </Sheet>
-  );
-}
-
-export function SettingsSheet({ onClose }: { onClose: () => void }) {
-  const { hex, setTheme } = useTheme();
-  const dark = hex === '#121110';
-  return (
-    <Sheet title="settings" onClose={onClose}>
-      <div className={s.row}><span>light / dark mode</span><button type="button" onClick={() => setTheme(dark ? '#FAF8F6' : '#121110')}>{dark ? 'midnight ink' : 'editorial paper'}</button></div>
-      <ThemePicker />
     </Sheet>
   );
 }

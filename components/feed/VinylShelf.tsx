@@ -6,23 +6,26 @@ import { SortableContext, arrayMove, horizontalListSortingStrategy, sortableKeyb
 import { CSS } from '@dnd-kit/utilities';
 import { type Shelf, type Track } from '@/lib/sample/shelf';
 import { currentUser } from '@/lib/sample/user';
+import { useProfile } from '@/components/profile/ProfileProvider';
 import s from './VinylShelf.module.css';
 
-function Sleeve({ track, active, canReorder, onPlay }: { track: Track; active: boolean; canReorder: boolean; onPlay: () => void }) {
+function Sleeve({ track, spin, active, canReorder, onPlay }: { track: Track; spin: boolean; active: boolean; canReorder: boolean; onPlay: () => void }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: track.id, disabled: !canReorder });
   return (
     <li ref={setNodeRef} className={s.slot} style={{ transform: CSS.Translate.toString(transform), transition, zIndex: isDragging ? 3 : active ? 2 : 1 }}>
-      <motion.span aria-hidden className={s.slide} initial={false} animate={{ x: active ? 22 : 0, opacity: active ? 1 : 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+      <motion.span aria-hidden className={s.slide} initial={false} animate={{ x: active ? 22 : -14, opacity: active ? 1 : 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
         <motion.span className={s.disc} animate={{ rotate: active ? 360 : 0 }} transition={active ? { duration: 4.5, ease: 'linear', repeat: Infinity } : { duration: 0.3 }} />
       </motion.span>
       <button type="button" className={s.sleeve} {...(canReorder ? { ...attributes, ...listeners } : {})} onClick={onPlay} aria-pressed={active} aria-label={`${track.title} by ${track.artist}`}>
         <img src={track.cover} alt="" draggable={false} />
+        {!active && <span aria-hidden className={`${s.peek} ${spin ? s.spinning : ''}`} />}
       </button>
     </li>
   );
 }
 
 export default function VinylShelf({ shelf, playing, onStart }: { shelf: Shelf; playing: string | null; onStart: () => void }) {
+  const { shelfSpin, setShelfSpin } = useProfile();
   const [tracks, setTracks] = useState(shelf.tracks);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [seconds, setSeconds] = useState(0);
@@ -54,11 +57,14 @@ export default function VinylShelf({ shelf, playing, onStart }: { shelf: Shelf; 
   return (
     <MotionConfig reducedMotion="user">
       <section className={s.card}>
-        <p className={s.meta}>@{shelf.curator}’s 5-track shelf</p>
+        <div className={s.head}>
+          <p className={s.meta}>@{shelf.curator}’s 5-track shelf</p>
+          <button type="button" aria-pressed={shelfSpin} onClick={() => setShelfSpin(!shelfSpin)}>{shelfSpin ? 'spinning' : 'still'}</button>
+        </div>
         <h2 className={s.title}>{shelf.title}</h2>
         <DndContext id={shelf.id} sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
           <SortableContext items={tracks} strategy={horizontalListSortingStrategy}>
-            <ul className={s.row}>{tracks.map(t => <Sleeve key={t.id} track={t} active={t.id === activeId} canReorder={isOwn} onPlay={() => play(t.id)} />)}</ul>
+            <ul className={s.row}>{tracks.map(t => <Sleeve key={t.id} spin={shelfSpin} track={t} active={t.id === activeId} canReorder={isOwn} onPlay={() => play(t.id)} />)}</ul>
           </SortableContext>
         </DndContext>
         <div className={s.ledge} />

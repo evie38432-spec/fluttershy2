@@ -7,7 +7,7 @@
 .studio .piece { position: absolute; touch-action: none; user-select: none; -webkit-touch-callout: none; }
 .studio .piece[aria-pressed='true'] { outline: 2px dashed var(--accent-ink); }
 .studio .sticker { padding: 2px; border: 0; background: none; border-radius: 8px; font-size: 32px; }
-.studio .note { max-width: 150px; padding: 10px; border-radius: 4px; background: #fdf3c4; color: #1c1917; font: italic 13px var(--font-serif), serif; overflow-wrap: anywhere; }
+.studio .note { max-width: 150px; padding: 10px; border-radius: 4px; background: #fdf3c4; color: #1c1917; font-size: 15px; overflow-wrap: anywhere; }
 .studio .polaroid, .studio .video { width: 112px; padding: 6px; border-radius: 6px; background: #fff; color: #1c1917; box-shadow: var(--shadow-polaroid); }
 .piece img, .piece video { display: block; width: 100%; height: 90px; object-fit: cover; }
 .piece span { display: block; margin-top: 4px; font: italic 10px var(--font-serif), serif; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

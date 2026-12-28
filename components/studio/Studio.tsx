@@ -8,6 +8,7 @@ import { useToast } from '@/components/shell/Toast';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { picks, type Item, type ScrapPage } from '@/lib/sample/studio';
 import { textures, type Texture } from '@/lib/theme/presets';
+import { fontFamily, fontOptions } from '@/lib/fontOptions';
 import paper from '@/styles/textures.module.css';
 import s from './Studio.module.css';
 
@@ -15,7 +16,7 @@ function Piece({ item, selected, onSelect }: { item: Item; selected: boolean; on
   const { attributes, listeners, setNodeRef, transform } = useDraggable({ id: item.id });
   return (
     <button type="button" ref={setNodeRef} {...attributes} {...listeners} onClick={onSelect} aria-label={item.label} aria-pressed={selected} className={`${s.piece} ${s[item.kind]}`}
-      style={{ left: `min(${item.x}px, calc(100% - 40px))`, top: item.y, zIndex: selected ? 2 : 1, transform: `translate(${transform?.x ?? 0}px, ${transform?.y ?? 0}px) scale(${item.scale})` }}>
+      style={{ left: `min(${item.x}px, calc(100% - 40px))`, top: item.y, zIndex: selected ? 2 : 1, fontFamily: item.kind === 'note' ? fontFamily(item.font) : undefined, transform: `translate(${transform?.x ?? 0}px, ${transform?.y ?? 0}px) scale(${item.scale})` }}>
       {item.kind === 'polaroid' && <><img src={item.content} alt="" draggable={false} /><span>{item.label}</span></>}
       {item.kind === 'video' && <video src={item.content} muted autoPlay loop playsInline />}
       {(item.kind === 'sticker' || item.kind === 'note') && item.content}
@@ -31,6 +32,7 @@ export default function Studio() {
   const [selected, setSelected] = useState<string | null>(null);
   const [note, setNote] = useState('');
   const [url, setUrl] = useState('');
+  const [font, setFont] = useState('Caveat');
   const canvas = useRef<HTMLDivElement>(null);
   const page = pages[index];
   const sensors = useSensors(
@@ -40,9 +42,9 @@ export default function Studio() {
 
   const patch = (change: (p: ScrapPage) => Partial<ScrapPage>) => setPages(list => list.map((p, i) => i === index ? { ...p, ...change(p) } : p));
   const patchItem = (id: string, change: (i: Item) => Partial<Item>) => patch(p => ({ items: p.items.map(i => i.id === id ? { ...i, ...change(i) } : i) }));
-  const add = (kind: Item['kind'], content: string, label: string) => {
+  const add = (kind: Item['kind'], content: string, label: string, font?: string) => {
     const id = `sb-${Date.now()}`;
-    patch(p => ({ items: [...p.items, { id, kind, content, label, x: 60 + (p.items.length % 5) * 18, y: 60 + (p.items.length % 5) * 18, scale: 1 }] }));
+    patch(p => ({ items: [...p.items, { id, kind, content, label, font, x: 60 + (p.items.length % 5) * 18, y: 60 + (p.items.length % 5) * 18, scale: 1 }] }));
     setSelected(id);
   };
   const flip = (to: number) => { setIndex(to); setSelected(null); };
@@ -63,7 +65,7 @@ export default function Studio() {
   };
   const addNote = (e: FormEvent) => {
     e.preventDefault();
-    if (note.trim()) add('note', note.trim(), 'text note');
+    if (note.trim()) add('note', note.trim(), 'text note', font);
     setNote('');
   };
   const labels = interests.map(i => i.slice(i.indexOf(' ') + 1).toLowerCase());
@@ -93,6 +95,7 @@ export default function Studio() {
           <input aria-label="text note" maxLength={60} value={note} onChange={e => setNote(e.target.value)} placeholder="write a little note" />
           <button type="submit">add note</button>
         </form>
+        <label>note font <select value={font} style={{ fontFamily: fontFamily(font) }} onChange={e => setFont(e.target.value)}>{Object.keys(fontOptions).map(f => <option key={f}>{f}</option>)}</select></label>
         <label>add a polaroid or video clip
           <input type="file" accept="image/*,video/*" onChange={e => upload(e, (url, f) => f.type.startsWith('video/') ? add('video', url, 'video clip') : add('polaroid', url, 'new memory'))} />
         </label>

@@ -38,3 +38,5 @@
 .covers { display: flex; flex-shrink: 0; width: 76px; }
 .covers img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; margin-right: -16px; }
 .add { padding: 8px 12px; font: 16px var(--font-inter), sans-serif; color: var(--text-ink); background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 12px; }
+.menu { display: flex; justify-content: space-between; text-align: left; }
+.menu:disabled { opacity: .5; }

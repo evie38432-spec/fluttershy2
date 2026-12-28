@@ -1,14 +1,15 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { useProfile } from '@/components/profile/ProfileProvider';
-import { SettingsSheet, SocialsSheet, TweakSheet } from '@/components/profile/ProfileSheets';
+import SettingsSheet from '@/components/profile/SettingsSheet';
+import { SocialsSheet, TweakSheet } from '@/components/profile/ProfileSheets';
 import s from '@/components/profile/Profile.module.css';
 import LogsTab from '@/components/profile/LogsTab';
 import ShelvesTab from '@/components/profile/ShelvesTab';
 import Studio from '@/components/studio/Studio';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import { catalog } from '@/lib/sample/postcards';
-import { currentUser } from '@/lib/sample/user';
+import { fontFamily } from '@/lib/fontOptions';
 import banners from '@/styles/banners.module.css';
 import paper from '@/styles/textures.module.css';
 
@@ -41,17 +42,17 @@ export default function Page() {
       </div>
       <div className={s.body}>
         <div className={s.row}>
-          <img className={s.avatar} src={currentUser.avatar} alt="" />
+          <img className={s.avatar} src={p.me.avatar} alt="" />
           <button type="button" className={`${s.spin} ${p.player === 'box' ? s.box : ''}`} aria-pressed={spinning} onClick={() => setSpinning(!spinning)}>
             <span className={s.disc} style={{ animationPlayState: spinning ? 'running' : 'paused' }} aria-hidden />
             <span><small>{p.player === 'box' ? 'music playing' : 'now spinning'}</small><br />a car, a torch, a death — tøp</span>
           </button>
         </div>
         <div>
-          <h1>{currentUser.name}</h1>
-          <p className={s.muted}>@evelyna • she/her • ✦ supporter</p>
+          <h1>{p.me.name}</h1>
+          <p className={s.muted}>@{p.me.username} • she/her • ✦ supporter</p>
         </div>
-        <p className={s[p.bioFont]}>{'here for the yearning & late night static. 🥀 /* ｡ archiving songs that feel like rain on train windows.'}</p>
+        <p style={{ fontFamily: fontFamily(p.bioFont), fontSize: 15 }}>{p.me.bio}</p>
         <div className={s.chips}>
           {Object.entries(p.socials).filter(([, v]) => v).map(([k, v]) => <span key={k}>{k}: {v}</span>)}
           <button type="button" onClick={() => setSheet('socials')}>+ socials</button>

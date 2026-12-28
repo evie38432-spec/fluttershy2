@@ -5,6 +5,7 @@ import Sheet from '@/components/shell/Sheet';
 import { useToast } from '@/components/shell/Toast';
 import { useProfile } from './ProfileProvider';
 import { ThemePicker } from './ProfileSheets';
+import AccountSection from './AccountSection';
 import s from './Profile.module.css';
 
 const sections = ['Account', 'Profile', 'Privacy', 'Notifications', 'Display & theme'] as const;
@@ -25,10 +26,7 @@ export default function SettingsSheet({ onClose }: { onClose: () => void }) {
     <Sheet title={section ?? 'settings'} onClose={onClose}>
       {section && <button type="button" onClick={() => setSection(null)}>‹ settings</button>}
       {!section && sections.map(n => <button type="button" key={n} className={s.menu} onClick={() => setSection(n)}><span>{n}</span><span>›</span></button>)}
-      {section === 'Account' && <>
-        <p className={s.muted}>these switch on when login is connected.</p>
-        {['email', 'change password', 'sign out', 'delete account'].map(n => <button type="button" key={n} disabled className={s.menu}><span>{n}</span><span>soon</span></button>)}
-      </>}
+      {section === 'Account' && <AccountSection />}
       {section === 'Profile' && <>
         {text('display name', 'name', 30)}{text('username', 'username', 20)}{text('bio', 'bio', 160)}
         <label className={s.field}>avatar<input type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; if (f) p.setMe({ ...p.me, avatar: URL.createObjectURL(f) }); }} /></label>

@@ -1,0 +1,6 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 48px 24px; text-align: center; font-size: 13px; }
+.page h1 { font: italic 34px var(--font-serif), serif; }
+.page a { color: var(--accent-ink); }
+.form { display: grid; gap: 10px; }
+.form input { padding: 11px 14px; font: 16px var(--font-inter), sans-serif; color: var(--text-ink); background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 14px; }
+.page .primary { background: var(--text-ink); color: var(--bg-paper); }
